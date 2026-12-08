@@ -1,0 +1,45 @@
+/* The three desktop columns scroll independently, so graph height cannot stretch the reading page. */
+@media(min-width:761px){
+ body{overflow:hidden}
+ #app{height:100dvh;display:grid;grid-template-rows:74px minmax(0,1fr) 42px}
+ .top{height:74px;padding:0 28px}
+ .workspace{height:100%;min-height:0;overflow:hidden;width:100%;grid-template-columns:205px minmax(360px,1fr) 360px}
+ .sidebar,.reader,.companion{height:100%;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b9c2b0 transparent}
+ .sidebar{display:flex;flex-direction:column;padding:23px 20px}
+ .book-spine{flex:none;padding:15px 18px}
+ .book-spine h1{font-size:29px;line-height:1.4;margin:10px 0}
+ .book-spine p{margin-bottom:4px}
+ .side-title{margin-top:22px;margin-bottom:10px}
+ #toc{flex:1;min-height:100px;max-height:none}
+ .about{flex:none;margin-top:12px}
+ .reader{padding:25px clamp(28px,3.3vw,62px) 22px}
+ .reader-top h2{margin-bottom:15px}
+ .state-note{margin:12px 0 19px}
+ #text{min-height:0;line-height:2}
+ #text p{margin-bottom:.9em}
+ .reading-bottom{margin-top:22px;padding-top:15px}
+ .page-controls{margin:17px 0 0}
+ .companion{padding:25px 20px}
+ .panel-tabs{margin:19px 0 15px}
+ .panel-head h2{margin:8px 0}
+ .foot{height:42px;min-height:0;padding:8px 28px;margin:0;gap:15px}
+}
+@media(min-width:1450px){.workspace{grid-template-columns:220px minmax(360px,1fr) 385px}}
+@media(min-width:761px) and (max-width:1120px){.workspace{grid-template-columns:minmax(350px,1fr) 335px}.sidebar{display:none}}
+@media(max-width:760px){
+ #text{min-height:0}
+ .workspace{min-height:0}
+ .companion{min-height:0}
+ .reading-bottom{margin-top:20px;padding-top:15px}
+ .page-controls{margin:18px 0 0}
+ .reader{padding-bottom:22px}
+}
+.graph-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 10px;color:var(--muted);font-size:13px}
+.graph-actions .quiet{font-size:13px;padding:6px 8px}
+.graph-node{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.graph-node.dragging{cursor:grabbing}
+.graph-node.dragging rect{stroke:var(--red);stroke-width:2.5}
+.graph-node:focus-visible rect{stroke:var(--red);stroke-width:3}
+.relationship-label,.relationship-line{pointer-events:none}
+.focus-picker{display:flex;align-items:end;gap:10px;margin:16px 0 10px}.focus-picker label{display:block;flex:1;font-size:13px;color:var(--muted)}.focus-picker select{margin-top:6px;min-width:0;font-size:15px}.focus-picker button{font-size:13px;white-space:nowrap;padding:11px 9px}.relationship-line.web{stroke:#4d7d9c;stroke-width:1.8}.graph-actions{font-size:12px}.graph-actions span{max-width:70%;line-height:1.7}
+.focus-search{position:relative;flex:1;min-width:0}.focus-search input{margin-top:6px;font-size:15px}.graph-search-results{position:absolute;left:0;right:0;top:100%;z-index:4;background:var(--paper);border:1px solid var(--line);border-radius:7px;box-shadow:0 7px 20px #20302020;max-height:240px;overflow:auto}.graph-search-results button{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:12px 14px}.graph-search-results p{font-size:13px;padding:4px 12px;color:var(--muted)}.zoom-canvas{touch-action:none!important;cursor:grab;border:1px solid var(--line);border-radius:9px;background:var(--paper);overflow:hidden}.word-definition h3{font-family:SimSun,serif;font-weight:500;font-size:24px;letter-spacing:2px;margin:22px 0 12px}.word-definition .pron{font-family:inherit;font-size:14px;color:var(--red);letter-spacing:0;margin-left:16px}.word-definition p{font-size:16px;margin-bottom:8px}
