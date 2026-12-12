@@ -28,3 +28,22 @@ window.WEB_RELATIONS = [
  ['zhang','pan','治河合作','潘季驯参与张居正时期的漕河治理事务。','https://www.cssn.cn/lsx/202304/t20230404_5617894.shtml','中国社会科学网 · 从社会群体视角透视张居正改革'],
  ['zhang','geng','政务合作','耿定向是张居正推行政务所任用的官员之一。','https://www.cssn.cn/lsx/202304/t20230404_5617894.shtml','中国社会科学网 · 从社会群体视角透视张居正改革']
 ].map(([a,b,label,explain,source,sourceTitle,unlockNeedle])=>({a,b,label,explain,source,sourceTitle,unlockNeedle,origin:'web',checkedAt:'2026-12-08'}));
+
+// PRIORITY_RELATIONS_20261212
+window.WEB_RELATIONS = window.WEB_RELATIONS.concat([
+  {
+    "a": "yanjun",
+    "b": "wanggen",
+    "label": "学派传承（隔代）",
+    "explain": "《明史》记王艮传徐樾，徐樾再传颜钧；为隔代学派传承，不标作两人直接师徒。",
+    "source": "https://www.shidianguji.com/zh/book/LS0024/chapter/LS0024_1641",
+    "sourceTitle": "《明史》卷283 · 王畿、王艮及阳明后学",
+    "unlockNeedle": "王艮是泰州学派的创始人，也是王阳明的信徒",
+    "origin": "web",
+    "checkedAt": "2026-12-12",
+    "batch": "PRIORITY_RELATIONS_20261212",
+    "searchFile": "priority-graph-20261212-search-9.txt",
+    "verification": "书内人物及学派身份、网络传承链分别核对",
+    "verificationNote": "正文第315页核对颜钧即颜山农，第321页核对王艮学派身份；隔代传承链来自《明史》，不是正文直接陈述。"
+  }
+]);
